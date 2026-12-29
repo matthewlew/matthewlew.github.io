@@ -1,390 +1,186 @@
 <!doctype html>
-<html lang="en" class="emph-plain">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Matthew Lew — Design Systems Architect. Machine-readable design systems, token architectures, and AI-augmented workflows. Formerly Starbucks & DoorDash.">
-<title>Matthew Lew — Design Systems Architect</title>
-
-<!-- No self-hosted fonts. LDS is loaded from npm via jsDelivr, pinned to a
-     version — Coconat and Ronzino come along with it from there. -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@lew-ds/lds@1.0.0/css/lds.css">
-
-<style>
-  /* ==========================================================================
-     This page owns LAYOUT and nothing else.
-
-     The previous version carried its own token layer — eleven aliases onto LDS
-     plus ~600 lines of hand-tuned rules. That layer was the right move while
-     the page predated the system; it is dead weight now that the theme carries
-     every value it was translating. There is no --ink, no --rule, no --accent
-     here: components paint from One Token, and the rules below only say where
-     things sit.
-
-     Layout follows Sheet 05: twelve columns, four uprights, and a baseline of
-     7px taken from the body setting. Nothing below declares a colour, a font
-     family, or a type size that is not a token.
-     ========================================================================== */
-
-  :root{ --u:7px; --nav-h:calc(8 * var(--u)); }
-
-  *{ margin:0; padding:0; box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  body{
-    background:var(--background);
-    color:var(--text);
-    font-family:var(--th-body);
-    font-size:var(--text-body);
-    line-height:var(--leading-body);
-    letter-spacing:var(--tracking-body);
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* The grain is core's now. The page still owns the element it paints on —
-     which surface takes the treatment is a page call — but the image and the
-     opacity come from tokens, so the noise is not re-pasted per page. */
-  body::before{
-    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-    opacity:var(--grain-opacity); mix-blend-mode:overlay;
-    background-image:var(--grain);
-  }
-
-  /* ---- links: --link, never --text-accent ----
-     The accent is green and the link is blue, and they sit at deliberately
-     similar measured lightness — so the underline is not decoration. It is the
-     part of the distinction that survives greyscale and colour blindness. */
-  a{ color:var(--link); text-decoration:underline;
-     text-decoration-thickness:1px; text-underline-offset:.18em; }
-  a:hover{ text-decoration-thickness:2px; }
-  /* A link that is a button is a control, not prose: it keeps the component's
-     own colour and drops the underline, because the button shape already
-     carries the affordance the underline exists to supply. */
-  a.lds-btn, a.card-link{ color:var(--text); text-decoration:none; }
-  a:focus-visible{ outline:2px solid var(--link); outline-offset:3px; }
-  ::selection{ background:var(--cta); color:var(--cta-text); }
-
-  /* ---- rails ---- */
-  .wrap{ position:relative; z-index:1; max-width:1160px; margin:0 auto;
-         padding:0 clamp(20px, 4vw, 72px); }
-  .grid{ display:grid; grid-template-columns:repeat(12,1fr);
-         gap:calc(4 * var(--u)) clamp(16px, 2vw, 28px); }
-  .h1{ grid-column:1 / 7 } .h2{ grid-column:7 / 13 }
-  .nine{ grid-column:1 / 10 } .full{ grid-column:1 / 13 }
-  @media (max-width:820px){ .grid > *{ grid-column:1 / 13; } }
-
-  /* ---- nav ----
-     Lives in site.css now, shared with about.html. It was defined here and
-     again, differently, on the pages that predated the hub — which is how they
-     drifted into looking like separate sites. */
-
-  /* ---- sections ---- */
-  section{ padding:calc(16 * var(--u)) 0; border-top:1px solid var(--border); }
-  section:first-of-type{ border-top:none; padding-top:calc(14 * var(--u)); }
-  .sec-head{ display:flex; align-items:baseline; justify-content:space-between;
-             gap:calc(3 * var(--u)); margin-bottom:calc(6 * var(--u)); }
-
-  /* An eyebrow names a section, so it is a LABEL: sans on --th-ui because it is
-     chrome rather than prose, sentence case, no widest tracking. It was uppercase
-     mono, which put the phrase and the counter beside it in the same three
-     signals of machine-readability — see *A section eyebrow is not metadata*.
-     The counter kept the mono and moved to core's .lds-meta, which is that
-     composite already, x-height correction included. Only its ink is set here:
-     .lds-meta deliberately leaves colour to context. */
-  .eyebrow{ font-family:var(--th-ui); font-size:var(--text-label);
-            font-weight:var(--weight-label); line-height:var(--leading-label);
-            letter-spacing:var(--tracking-label); color:var(--text-subdued); }
-  .sec-head .lds-meta{ color:var(--text-subdued); }
-  /* The hero is a role now: --text-hero carries the clamp, the leading and the
-     tracking, so the only thing left here is the wrap. */
-  .display{ font-family:var(--th-display); font-weight:var(--weight-hero);
-            font-size:var(--text-hero); line-height:var(--leading-hero);
-            letter-spacing:var(--tracking-hero); text-wrap:balance; }
-  .sec-title{ font-family:var(--th-display); font-weight:var(--weight-medium);
-              font-size:var(--text-title); line-height:var(--leading-title);
-              letter-spacing:var(--tracking-title); text-wrap:balance; }
-  .lede{ font-size:var(--text-subhead); line-height:var(--leading-subhead);
-         letter-spacing:var(--tracking-subhead); color:var(--text-subdued);
-         max-width:34ch; }
-  p{ max-width:62ch; }
-
-  .stack{ display:flex; flex-direction:column; gap:calc(4 * var(--u)); }
-  .stack-s{ display:flex; flex-direction:column; gap:calc(2 * var(--u)); }
-  .row{ display:flex; flex-wrap:wrap; gap:calc(2 * var(--u)); align-items:center; }
-
-  /* Metrics. Tabular, because these are figures in a column. */
-  .metric{ display:flex; flex-direction:column; gap:calc(.5 * var(--u));
-           padding-top:calc(2 * var(--u)); border-top:1px solid var(--border); }
-  .metric b{ font-family:var(--th-display); font-weight:var(--weight-regular);
-             font-size:var(--text-subhead); line-height:1;
-             font-variant-numeric:tabular-nums;
-             letter-spacing:var(--tracking-subhead); }
-  /* The figure is the measured value; the line under it is a phrase naming what
-     was measured. Same split as the eyebrow — it was uppercase mono too, which
-     is the machine-readable signal spent on "Colour tokens, Starbucks". Takes
-     the small label composite: this sits directly under its own figure, which is
-     the case --text-label-sm carries a weight and a hair of tracking for. */
-  .metric span{ font-family:var(--th-ui); font-size:var(--text-label-sm);
-                font-weight:var(--weight-label-sm); line-height:var(--leading-label);
-                letter-spacing:var(--tracking-label-sm);
-                color:var(--text-subdued); }
-
-  .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-          gap:clamp(16px, 2vw, 28px); }
-  /* .lds-card__title takes --text-title, which is right for a card standing
-     alone and too loud four-up. Dropped one role to --text-subhead — still a
-     semantic role with its own leading and tracking, not a raw size. */
-  .cards .lds-card__title{ font-size:var(--text-subhead);
-                           line-height:var(--leading-subhead);
-                           letter-spacing:var(--tracking-subhead); }
-  .card-link{ text-decoration:none; color:inherit; display:block; }
-  .card-link:hover .lds-card__title{ text-decoration:underline;
-    text-decoration-thickness:2px; text-underline-offset:.14em; }
-
-  /* Contact rows are one value each, so lds-list carries them. The values are
-     addresses, not machine output — mono means machine-readable in this system,
-     and an email address is something you read and type. They take --th-body. */
-  .lds-list__item a{ font-family:var(--th-body); }
-
-  footer{ padding:calc(8 * var(--u)) 0; border-top:1px solid var(--border);
-          display:flex; flex-wrap:wrap; gap:calc(2 * var(--u));
-          justify-content:space-between; align-items:baseline;
-          font-size:var(--text-caption); color:var(--text-subdued); }
-
-  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew Lew, design systems designer</title>
+<meta name="description" content="Matthew Lew designs token systems, themes and component libraries. Previously GlossGenius, Starbucks and DoorDash.">
+<link rel="canonical" href="https://matthewlew.github.io/">
+<meta property="og:title" content="Matthew Lew, design systems designer">
+<meta property="og:description" content="Matthew Lew designs token systems, themes and component libraries. Previously GlossGenius, Starbucks and DoorDash.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthewlew.github.io/">
+<meta property="og:image" content="https://matthewlew.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-<nav class="nav" aria-label="Primary">
-  <div class="nav__inner">
-    <a class="nav__logo-link lds-nav__logo" href="index.html">Lew<b>.</b></a>
-    <span class="lds-nav__spacer nav__spacer"></span>
-    <button class="lds-btn lds-btn--tertiary lds-btn--sm nav__toggle" id="navToggle"
-            aria-expanded="false" aria-controls="navLinks">Menu</button>
-    <div class="lds-nav__links" id="navLinks">
-      <a href="#projects">Projects</a>
-      <a href="#build">Build on it</a>
-      <a href="https://github.com/matthewlew/lds" target="_blank" rel="noopener">Design System &#8599;</a>
-      <a href="about.html">About</a>
-      <a href="#contact">Contact</a>
+<a class="skip" href="#work">Skip to work</a>
+<div class="hero theme-lew" id="hero">
+  <header class="top wrap">
+  <a class="name serif" href="index.html">Matthew Lew</a>
+  <a href="#work">Work</a>
+  <a href="#projects">Projects</a>
+  <a href="about.html">Résumé</a>
+  <a href="#contact">Contact</a>
+</header>
+  <main class="hero-grid wrap">
+    <div class="hero-copy">
+      <h1>Seven colors can run a whole product.</h1>
+      <p class="lead">I’m a design systems designer in New York. At Starbucks I replaced more than 100 color tokens with seven roles. This page works the same way, so pick a brand and repaint it.</p>
+      <div class="row"><a class="btn solid" href="#work">See the work</a><a class="btn" href="about.html">Read my résumé</a></div>
     </div>
-  </div>
-</nav>
-
-<div class="wrap">
-
-  <!-- ---------- HERO ---------- -->
-  <section id="top" aria-labelledby="hero-title">
-    <div class="grid">
-      <p class="eyebrow full">Available &middot; Design Systems Architect &middot; New York, NY &middot; 8+ years</p>
-      <h1 class="display nine" id="hero-title">Design systems, legible to people <span class="lds-mark">and to machines</span>.</h1>
-      <div class="h1 stack">
-        <p>I help product teams build faster without creating design or engineering
-          debt. Not by drawing buttons &mdash; by setting the layout rules, tokens and
-          foundations that keep an app from breaking as it grows.</p>
-        <div class="row">
-          <a class="lds-btn emph-cta" href="#contact">Start a conversation</a>
-          <a class="lds-btn lds-btn--tertiary" href="#projects">See the projects</a>
+    <div class="demo">
+        <fieldset><legend>Brand</legend>
+          <label class="pick"><input type="radio" name="brand" value="lew" checked><span>Matthew Lew</span></label>
+          <label class="pick"><input type="radio" name="brand" value="glossgenius"><span>GlossGenius</span></label>
+          <label class="pick"><input type="radio" name="brand" value="starbucks"><span>Starbucks</span></label>
+          <label class="pick"><input type="radio" name="brand" value="doordash"><span>DoorDash</span></label>
+          <label class="pick"><input type="radio" name="brand" value="merchant"><span>Merchant</span></label>
+        </fieldset>
+        <fieldset><legend>Mode</legend>
+          <label class="pick"><input type="radio" name="mode" value="light" checked><span>Light</span></label>
+          <label class="pick"><input type="radio" name="mode" value="dark"><span>Dark</span></label>
+        </fieldset>
+        <div class="board">
+          <div class="card" id="card">
+            <svg data-role="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2.2 2.2L15.5 13"/></svg>
+            <span class="serif" data-role="text">Thursday at 2 pm</span>
+            <span class="quiet" data-role="text-subdued">Portfolio review, 45 minutes</span>
+            <hr data-role="border-subdued">
+            <span><span class="link" data-role="text-accent">Add a note</span></span>
+            <span class="faux" data-role="border">Reschedule</span>
+          </div>
+          <ul class="roles">
+            <li><button type="button" data-for="background" aria-pressed="false"><i style="background:var(--background)"></i><b>background</b><small></small></button></li>
+            <li><button type="button" data-for="text" aria-pressed="false"><i style="background:var(--text)"></i><b>text</b><small></small></button></li>
+            <li><button type="button" data-for="text-accent" aria-pressed="false"><i style="background:var(--text-accent)"></i><b>text-accent</b><small></small></button></li>
+            <li><button type="button" data-for="text-subdued" aria-pressed="false"><i style="background:var(--text-subdued)"></i><b>text-subdued</b><small></small></button></li>
+            <li><button type="button" data-for="icon" aria-pressed="false"><i style="background:var(--icon)"></i><b>icon</b><small></small></button></li>
+            <li><button type="button" data-for="border" aria-pressed="false"><i style="background:var(--border)"></i><b>border</b><small></small></button></li>
+            <li><button type="button" data-for="border-subdued" aria-pressed="false"><i style="background:var(--border-subdued)"></i><b>border-subdued</b><small></small></button></li>
+          </ul>
         </div>
-      </div>
+        <p class="note">Select a role to see where it’s used. Starbucks values come from the project. The others are close matches I made for this demo.</p>
     </div>
-  </section>
-
-  <!-- ---------- CREDIBILITY STRIP ---------- -->
-  <section id="work" aria-labelledby="work-title">
-    <div class="sec-head">
-      <div class="stack-s">
-        <p class="eyebrow">Background</p>
-        <h2 class="sec-title" id="work-title">Proof, not promises.</h2>
-      </div>
-      <p class="lds-meta">01 / 03</p>
-    </div>
-
-    <div class="grid">
-      <p class="lede h1 full">Eight years building design systems at
-        <strong>DoorDash</strong>, <strong>Starbucks</strong> and
-        <strong>GlossGenius</strong> &mdash; a 1,000-icon library, 100+ colour
-        tokens reduced to seven, four themes across light and dark on web and
-        React&nbsp;Native.</p>
-      <div class="row full">
-        <a class="lds-btn emph-cta" href="about.html">Read the full history</a>
-        <a class="lds-btn lds-btn--tertiary" href="#contact">Start a conversation</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- TOOLS ---------- -->
-  <section id="projects" aria-labelledby="projects-title">
-    <div class="sec-head">
-      <div class="stack-s">
-        <p class="eyebrow">Projects</p>
-        <h2 class="sec-title" id="projects-title">Everything, and where it lives.</h2>
-        <p>One design system and the projects built on it. Each is its own repo &mdash;
-          the system does not live inside the portfolio.</p>
-      </div>
-      <p class="lds-meta">02 / 03</p>
-    </div>
-
-    <div class="cards">
-      <a class="card-link" href="https://github.com/matthewlew/lds" target="_blank" rel="noopener">
-        <article class="lds-card emph-subtle">
-          <div class="lds-card__kicker">The system &middot; start here</div>
-          <h3 class="lds-card__title">Lew Design System</h3>
-          <p class="lds-card__body">28 React components over a one-token CSS cascade, four
-            themes &times; light/dark, and the Open Icons sprite. Components emit class names
-            and carry no styles, so a theme repaints the system without any component knowing
-            a theme exists.</p>
-          <hr class="lds-card__divider">
-          <div class="lds-card__meta">matthewlew/lds</div>
-        </article>
-      </a>
-      <a class="card-link" href="https://github.com/matthewlew/lds/blob/main/docs/decisions/decisions.md" target="_blank" rel="noopener">
-        <article class="lds-card emph-plain">
-          <div class="lds-card__kicker">The reasoning</div>
-          <h3 class="lds-card__title">Decision record</h3>
-          <p class="lds-card__body">~2,750 lines naming what every call ruled out &mdash;
-            APCA over WCAG&nbsp;2.x, semantic roles over the raw scale, brand ramps steeper
-            than the palette curve. Reversals are amended, never deleted.</p>
-        </article>
-      </a>
-      <a class="card-link" href="https://github.com/matthewlew/palette" target="_blank" rel="noopener">
-        <article class="lds-card emph-plain">
-          <div class="lds-card__kicker">Consumer &middot; gradient tool</div>
-          <h3 class="lds-card__title">Palette</h3>
-          <p class="lds-card__body">Explore, score and export gradients. Oklab interpolation,
-            masonry gallery, share links, copy-paste straight into a project.</p>
-        </article>
-      </a>
-      <a class="card-link" href="https://github.com/matthewlew/one-token" target="_blank" rel="noopener">
-        <article class="lds-card emph-plain">
-          <div class="lds-card__kicker">The idea underneath</div>
-          <h3 class="lds-card__title">One Token</h3>
-          <p class="lds-card__body">Seven object colours, four container classes, zero
-            hardcoded hex. Declare what a colour means, not what it looks like &mdash; so
-            brand, dark mode and mixed themes are one class swap, not a rewrite.</p>
-        </article>
-      </a>
-      <a class="card-link" href="https://github.com/matthewlew/open-icons" target="_blank" rel="noopener">
-        <article class="lds-card emph-plain">
-          <div class="lds-card__kicker">Icon foundry</div>
-          <h3 class="lds-card__title">Open Icons</h3>
-          <p class="lds-card__body">A 174-symbol sprite with no dependency on the design
-            system, so an app can take the icons without taking the system. Defined by axes
-            rather than as static files, so a new one matches by construction.</p>
-        </article>
-      </a>
-      <a class="card-link" href="https://matthewlew.github.io/lds/" target="_blank" rel="noopener">
-        <article class="lds-card emph-plain">
-          <div class="lds-card__kicker">Source of truth</div>
-          <h3 class="lds-card__title">The showcase</h3>
-          <p class="lds-card__body">Every part of the system on one page &mdash; colour and
-            emphasis, type, the mark, shape, surfaces, controls, forms, overlays and the
-            guidance that governs them. Fourteen sections, live, painting from tokens.</p>
-        </article>
-      </a>
-    </div>
-  </section>
-
-  <!-- ---------- BUILD ON IT ---------- -->
-  <section id="build" aria-labelledby="build-title">
-    <div class="sec-head">
-      <div class="stack-s">
-        <p class="eyebrow">Build on it</p>
-        <h2 class="sec-title" id="build-title">Starting a new one.</h2>
-        <p>Every project above starts the same way, which is the point of having a system.</p>
-      </div>
-    </div>
-
-    <div class="grid">
-      <ul class="lds-list lds-list--flush emph-plain full">
-        <li class="lds-list__item">
-          <span class="lds-list__title">01 &nbsp; Take the system</span>
-          <span><code>npm i @lew-ds/lds</code> &mdash; or link the CSS on its own if the project
-            has no build step.</span>
-        </li>
-        <li class="lds-list__item">
-          <span class="lds-list__title">02 &nbsp; Theme at the root</span>
-          <span>Put <code>theme-*</code> and <code>emph-*</code> on the root element. Custom
-            properties inherit downward only, so a theme class on an inner wrapper leaves the
-            page resolving defaults while the components inside look correctly themed.</span>
-        </li>
-        <li class="lds-list__item">
-          <span class="lds-list__title">03 &nbsp; Use the semantic roles</span>
-          <span><code>--text-title/subhead/body/caption</code>, not the raw <code>--size-*</code>
-            scale. The role carries leading and tracking too; taking only the font-size drifts.</span>
-        </li>
-        <li class="lds-list__item">
-          <span class="lds-list__title">04 &nbsp; Record what you ruled out</span>
-          <span>A change to the system needs an entry in the decision record in the same
-            commit &mdash; if it changed what a token means, or set a constraint consumers
-            have to respect.</span>
-        </li>
-        <li class="lds-list__item">
-          <span class="lds-list__title">05 &nbsp; Link back</span>
-          <span>New projects appear in the hub widget on every page, so the set stays
-            navigable from anywhere in it.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ---------- CONTACT ---------- -->
-  <section id="contact" aria-labelledby="contact-title">
-    <div class="sec-head">
-      <div class="stack-s">
-        <p class="eyebrow">Contact</p>
-        <h2 class="sec-title" id="contact-title">Here&rsquo;s my card.</h2>
-      </div>
-      <p class="lds-meta">03 / 03</p>
-    </div>
-
-    <div class="grid">
-      <p class="lede h1">Bridging brand and product UI is the gap most teams have
-        nobody standing in. I would quite like to be that person on your team.</p>
-      <ul class="lds-list lds-list--flush emph-plain h2">
-        <li class="lds-list__item">
-          <span class="lds-list__title">Email</span>
-          <a href="mailto:matttjlew@gmail.com">matttjlew@gmail.com</a>
-        </li>
-        <li class="lds-list__item">
-          <span class="lds-list__title">Code</span>
-          <a href="https://github.com/matthewlew" target="_blank" rel="noopener">github.com/matthewlew</a>
-        </li>
-        <li class="lds-list__item">
-          <span class="lds-list__title">Network</span>
-          <a href="https://linkedin.com/in/mattjlew" target="_blank" rel="noopener">linkedin.com/in/mattjlew</a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <footer>
-    <span>&copy; 2026 Matthew Lew &middot; Design Systems Architect</span>
-    <span class="row">
-      <span class="lds-tag lds-tag--info">Built on LDS</span>
-      <a href="https://github.com/matthewlew/lds" target="_blank" rel="noopener">Design system &#8599;</a>
-      <a href="https://github.com/matthewlew/lds/blob/main/docs/decisions/decisions.md" target="_blank" rel="noopener">Decision record &#8599;</a>
-      <a href="#top">Back to top</a>
-    </span>
-  </footer>
+  </main>
 </div>
-
-<script src="global-nav.js" defer></script>
-<script>
-  (function () {
-    var toggle = document.getElementById('navToggle');
-    var links  = document.getElementById('navLinks');
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-    links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        links.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  })();
-</script>
+<div id="work">
+<article class="case theme-glossgenius" id="glossgenius">
+  <div class="wrap">
+    <div class="case-head">
+      <div><h2>GlossGenius rebrand</h2><p class="lead quiet">One token library for the old brand and the new one, in light and dark.</p></div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Senior design system designer, 2024–2025</dd></div>
+        <div><dt>Problem</dt><dd>The rebrand had to roll out smoothly, but tokens were inconsistent between web and React Native.</dd></div>
+        <div><dt>What I did</dt><dd>Set new color, type and spacing rules for mobile and web, then worked with engineers to migrate the tokens on both. I also wrote design system guidelines for AI agents and built a tracker for the launch.</dd></div>
+        <div><dt>Result</dt><dd>Four themes from one library: legacy and rebrand, each in light and dark.</dd></div>
+      </dl>
+    </div>
+    <div class="shots two">
+      <figure class="big"><a class="wide-pan" href="assets/work/glossgenius-web.webp"><img src="assets/work/glossgenius-web.webp" width="1570" height="986" loading="lazy" alt="GlossGenius web app in the new brand: side navigation, a data table and a side panel"></a><figcaption>Web</figcaption></figure>
+      <figure class=""><a href="assets/work/glossgenius-light.webp"><img src="assets/work/glossgenius-light.webp" width="1800" height="1512" loading="lazy" alt="Ten GlossGenius mobile screens in the light theme"></a><figcaption>Mobile, light</figcaption></figure>
+      <figure class=""><a href="assets/work/glossgenius-dark.webp"><img src="assets/work/glossgenius-dark.webp" width="1800" height="1508" loading="lazy" alt="The same ten GlossGenius mobile screens in the dark theme"></a><figcaption>Mobile, dark</figcaption></figure>
+    </div>
+    <ul class="used" aria-label="The seven color roles painting this section"><li><i style="background:var(--background)"></i>background</li><li><i style="background:var(--text)"></i>text</li><li><i style="background:var(--text-accent)"></i>text-accent</li><li><i style="background:var(--text-subdued)"></i>text-subdued</li><li><i style="background:var(--icon)"></i>icon</li><li><i style="background:var(--border)"></i>border</li><li><i style="background:var(--border-subdued)"></i>border-subdued</li></ul>
+  </div>
+</article>
+<article class="case theme-starbucks" id="starbucks">
+  <div class="wrap">
+    <div class="case-head">
+      <div><h2>Starbucks color system</h2><p class="lead quiet">More than 100 color tokens became seven roles that any team can re-theme.</p></div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Design system designer, contract, 2023–2024</dd></div>
+        <div><dt>Problem</dt><dd>Nobody had a source of truth for which token to use, and there were more than 50 greens.</dd></div>
+        <div><dt>What I did</dt><dd>Replaced explicit colors with seven roles that teams swap with a class, with default, hover, pressed and inactive states built into each component. I also advised engineers on React Native adoption.</dd></div>
+        <div><dt>Result</dt><dd>Light, dark and holiday themes run on the same components, with accessible contrast.</dd></div>
+      </dl>
+    </div>
+    <div class="shots ">
+      <figure class=""><a href="assets/work/starbucks-light-dark.webp"><img src="assets/work/starbucks-light-dark.webp" width="2200" height="777" loading="lazy" alt="Three Starbucks app screens shown in light mode, then the same three in dark mode"></a><figcaption>The same screens in light and dark. Only the seven values change.</figcaption></figure>
+    </div>
+    <ul class="used" aria-label="The seven color roles painting this section"><li><i style="background:var(--background)"></i>background</li><li><i style="background:var(--text)"></i>text</li><li><i style="background:var(--text-accent)"></i>text-accent</li><li><i style="background:var(--text-subdued)"></i>text-subdued</li><li><i style="background:var(--icon)"></i>icon</li><li><i style="background:var(--border)"></i>border</li><li><i style="background:var(--border-subdued)"></i>border-subdued</li></ul>
+  </div>
+</article>
+<article class="case theme-merchant" id="doordash-merchant">
+  <div class="wrap">
+    <div class="case-head">
+      <div><h2>DoorDash merchant theme</h2><p class="lead quiet">DoorDash’s first specialized theme, for people running a restaurant all day.</p></div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Design system designer, 2018–2023</dd></div>
+        <div><dt>Problem</dt><dd>The red consumer theme didn’t give merchants the clarity or information density they needed.</dd></div>
+        <div><dt>What I did</dt><dd>Designed a calmer, more accessible blue theme with denser dashboards, tables and charts.</dd></div>
+        <div><dt>Result</dt><dd>Shipped on merchant desktop web, mobile web and tablet.</dd></div>
+      </dl>
+    </div>
+    <div class="shots ">
+      <figure class=""><a class="wide-pan" href="assets/work/doordash-merchant.webp"><img src="assets/work/doordash-merchant.webp" width="1900" height="1087" loading="lazy" alt="DoorDash Merchant dashboard in the blue theme: item rankings table with a performance panel and bar chart"></a></figure>
+    </div>
+    <ul class="used" aria-label="The seven color roles painting this section"><li><i style="background:var(--background)"></i>background</li><li><i style="background:var(--text)"></i>text</li><li><i style="background:var(--text-accent)"></i>text-accent</li><li><i style="background:var(--text-subdued)"></i>text-subdued</li><li><i style="background:var(--icon)"></i>icon</li><li><i style="background:var(--border)"></i>border</li><li><i style="background:var(--border-subdued)"></i>border-subdued</li></ul>
+  </div>
+</article>
+<article class="case theme-doordash" id="doordash-library">
+  <div class="wrap">
+    <div class="case-head">
+      <div><h2>DoorDash Figma library 2.0</h2><p class="lead quiet">The same components, with 80% less in the file.</p></div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Design system designer, 2018–2023</dd></div>
+        <div><dt>Problem</dt><dd>The Figma library was four years old, bloated and out of date.</dd></div>
+        <div><dt>What I did</dt><dd>Led the rebuild with another designer. We standardized all 34 components on Auto Layout and Variants in three months.</dd></div>
+        <div><dt>Result</dt><dd>A faster library that designers could use with Auto Layout and Variants.</dd></div>
+      </dl>
+    </div>
+    <div class="shots two">
+      <figure class="big"><a href="assets/work/doordash-library-before-after.webp"><img src="assets/work/doordash-library-before-after.webp" width="1580" height="984" loading="lazy" alt="Slide from Matthew’s launch video: the 1.0 banner component is a tall wall of variants, the 2.0 banner is a small tile"></a><figcaption>The banner component before and after, from my launch video</figcaption></figure>
+      <figure class="big"><a href="assets/work/doordash-library.webp"><img src="assets/work/doordash-library.webp" width="1800" height="1614" loading="lazy" alt="The rebuilt banner component: five colors across twelve layouts"></a><figcaption>Banner 2.0 in full</figcaption></figure>
+    </div>
+    <ul class="used" aria-label="The seven color roles painting this section"><li><i style="background:var(--background)"></i>background</li><li><i style="background:var(--text)"></i>text</li><li><i style="background:var(--text-accent)"></i>text-accent</li><li><i style="background:var(--text-subdued)"></i>text-subdued</li><li><i style="background:var(--icon)"></i>icon</li><li><i style="background:var(--border)"></i>border</li><li><i style="background:var(--border-subdued)"></i>border-subdued</li></ul>
+  </div>
+</article>
+<article class="case theme-lew" id="doordash-docs">
+  <div class="wrap">
+    <div class="case-head">
+      <div><h2>DoorDash documentation site</h2><p class="lead quiet">The first home for design and engineering guidance at DoorDash.</p></div>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Design system designer, 2018–2023</dd></div>
+        <div><dt>Problem</dt><dd>Design and engineering documentation had no central place.</dd></div>
+        <div><dt>What I did</dt><dd>Wrote and illustrated the guidance for components and foundations, and built the site from scratch with our web technologist.</dd></div>
+        <div><dt>Result</dt><dd>Launched in six months. I also onboarded more than 50 product designers to the system in 2020.</dd></div>
+      </dl>
+    </div>
+    <div class="shots three">
+      <figure class="crop"><a href="assets/work/doordash-docs-banner.webp"><img src="assets/work/doordash-docs-banner.webp" width="1100" height="1363" loading="lazy" alt="Banner documentation page with types, styles and when to use each"></a><figcaption>Banner</figcaption></figure>
+      <figure class="crop"><a href="assets/work/doordash-docs-button.webp"><img src="assets/work/doordash-docs-button.webp" width="1100" height="1643" loading="lazy" alt="Button documentation page with primary, tertiary, destructive, floating and link buttons"></a><figcaption>Button</figcaption></figure>
+      <figure class="crop"><a href="assets/work/doordash-docs-switch.webp"><img src="assets/work/doordash-docs-switch.webp" width="1100" height="3911" loading="lazy" alt="Switch documentation page with platform versions and usage guidance"></a><figcaption>Switch</figcaption></figure>
+    </div>
+    <ul class="used" aria-label="The seven color roles painting this section"><li><i style="background:var(--background)"></i>background</li><li><i style="background:var(--text)"></i>text</li><li><i style="background:var(--text-accent)"></i>text-accent</li><li><i style="background:var(--text-subdued)"></i>text-subdued</li><li><i style="background:var(--icon)"></i>icon</li><li><i style="background:var(--border)"></i>border</li><li><i style="background:var(--border-subdued)"></i>border-subdued</li></ul>
+  </div>
+</article>
+</div>
+<section class="section theme-lew" id="projects">
+  <div class="wrap">
+    <h2>Things I build on my own</h2>
+    <ul class="ruled">
+      <li><a class="serif" href="https://matthewlew.github.io/lds/">Lew Design System</a><div class="stack"><p>Components that carry no color of their own, so one theme class repaints all of them. Published on npm with every design decision written down.</p><p><a href="https://github.com/matthewlew/lds">Code on GitHub</a></p></div></li>
+      <li><a class="serif" href="https://github.com/matthewlew/one-token">One Token</a><div class="stack"><p>The seven-role color system as a single file you hand to an AI coding tool, so what it builds stays on brand in light and dark.</p></div></li>
+      <li><a class="serif" href="https://matthewlew.github.io/open-icons/">Open Icons</a><div class="stack"><p>An icon set defined by rules for weight, size and corner radius, with a playground for testing them.</p><p><a href="https://github.com/matthewlew/open-icons">Code on GitHub</a></p></div></li>
+      <li><a class="serif" href="https://matthewlew.github.io/palette/">Palette</a><div class="stack"><p>A gradient tool for exploring, editing and exporting color. Built in React and TypeScript.</p><p><a href="https://github.com/matthewlew/palette">Code on GitHub</a></p></div></li>
+    </ul>
+  </div>
+</section>
+<footer class="contact section theme-lew-ink" id="contact">
+  <div class="wrap">
+    <p class="lead">I’m open to full-time and long-term contract roles starting early 2027, hybrid in New York or remote.</p>
+    <h2 style="margin-top:24px"><a href="mailto:matttjlew@gmail.com">matttjlew@gmail.com</a></h2>
+    <div class="row">
+      <a class="btn" href="https://linkedin.com/in/mattjlew">LinkedIn</a>
+      <a class="btn" href="https://github.com/matthewlew">GitHub</a>
+    </div>
+    <div class="foot"><span>© 2026 Matthew Lew</span><span>Colors by <a href="https://github.com/matthewlew/one-token">One Token</a></span></div>
+  </div>
+</footer>
+<script src="hero.js"></script>
 </body>
 </html>
