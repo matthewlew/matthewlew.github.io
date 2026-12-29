@@ -97,6 +97,15 @@ a:hover{text-decoration-thickness:2px}
 .used li{display:flex;align-items:center;gap:8px}
 .used i{width:18px;height:18px;border-radius:50%;border:1px solid var(--border)}
 
+/* ---- image viewer ---- */
+.shots a{cursor:zoom-in}
+.viewer{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0}
+.viewer[open]{display:flex;flex-direction:column}
+.viewer::backdrop{background:var(--background)}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px var(--gutter);border-bottom:1px solid var(--border-subdued)}
+.viewer-scroll{flex:1;overflow:auto;padding:20px var(--gutter);cursor:zoom-out}
+.viewer-scroll img{width:100%;max-width:1600px;margin-inline:auto;border-radius:10px}
+
 /* ---- ruled rows: projects, résumé ---- */
 .ruled{border-top:2px solid var(--border)}
 .ruled>*{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:8px clamp(24px,4vw,64px);padding-block:26px;border-bottom:1px solid var(--border)}
@@ -125,6 +134,7 @@ a:hover{text-decoration-thickness:2px}
   .shots.three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
   .shots.three figure{flex:0 0 78%;scroll-snap-align:start}
   .wide-pan{overflow-x:auto}.wide-pan img{width:760px;max-width:none}
+  .viewer-scroll img{width:860px;max-width:none}
   .card{padding:18px 16px}.roles button{padding-inline:12px}
   .card .serif{font-size:1.75rem}
 }
