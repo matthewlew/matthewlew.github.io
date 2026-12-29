@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
-<div class="hero theme-lew" id="hero">
+<div class="hello theme-lew-pink">
   <header class="top wrap">
   <a class="name serif" href="index.html">Matthew Lew</a>
   <a href="#work">Work</a>
@@ -26,47 +26,21 @@
   <a href="about.html">Résumé</a>
   <a href="#contact">Contact</a>
 </header>
-  <main class="hero-grid wrap">
-    <div class="hero-copy">
-      <h1>Seven colors can run a whole product.</h1>
-      <p class="lead">I’m a design systems designer in New York. At Starbucks I replaced more than 100 color tokens with seven roles. This page works the same way, so pick a brand and repaint it.</p>
-      <div class="row"><a class="btn solid" href="#work">See the work</a><a class="btn" href="about.html">Read my résumé</a></div>
+  <div class="wrap">
+    <div class="hello-copy">
+      <h1>Hi, I’m <span>Matthew Lew</span></h1>
+      <p class="lead">I’m a design systems designer in Brooklyn. I make the colors, components and icons that product teams build with. Away from the screen, I make ceramics.</p>
+      <div class="row"><a class="btn solid" href="#work">See my work</a><a class="btn" href="https://www.linkedin.com/in/mattjlew/">LinkedIn</a></div>
     </div>
-    <div class="demo">
-        <fieldset><legend>Brand</legend>
-          <label class="pick"><input type="radio" name="brand" value="lew" checked><span>Matthew Lew</span></label>
-          <label class="pick"><input type="radio" name="brand" value="glossgenius"><span>GlossGenius</span></label>
-          <label class="pick"><input type="radio" name="brand" value="starbucks"><span>Starbucks</span></label>
-          <label class="pick"><input type="radio" name="brand" value="doordash"><span>DoorDash</span></label>
-          <label class="pick"><input type="radio" name="brand" value="merchant"><span>Merchant</span></label>
-        </fieldset>
-        <fieldset><legend>Mode</legend>
-          <label class="pick"><input type="radio" name="mode" value="light" checked><span>Light</span></label>
-          <label class="pick"><input type="radio" name="mode" value="dark"><span>Dark</span></label>
-        </fieldset>
-        <div class="board">
-          <div class="card" id="card">
-            <svg data-role="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2.2 2.2L15.5 13"/></svg>
-            <span class="serif" data-role="text">Thursday at 2 pm</span>
-            <span class="quiet" data-role="text-subdued">Portfolio review, 45 minutes</span>
-            <hr data-role="border-subdued">
-            <span><span class="link" data-role="text-accent">Add a note</span></span>
-            <span class="faux" data-role="border">Reschedule</span>
-          </div>
-          <ul class="roles">
-            <li><button type="button" data-for="background" aria-pressed="false"><i style="background:var(--background)"></i><b>background</b><small></small></button></li>
-            <li><button type="button" data-for="text" aria-pressed="false"><i style="background:var(--text)"></i><b>text</b><small></small></button></li>
-            <li><button type="button" data-for="text-accent" aria-pressed="false"><i style="background:var(--text-accent)"></i><b>text-accent</b><small></small></button></li>
-            <li><button type="button" data-for="text-subdued" aria-pressed="false"><i style="background:var(--text-subdued)"></i><b>text-subdued</b><small></small></button></li>
-            <li><button type="button" data-for="icon" aria-pressed="false"><i style="background:var(--icon)"></i><b>icon</b><small></small></button></li>
-            <li><button type="button" data-for="border" aria-pressed="false"><i style="background:var(--border)"></i><b>border</b><small></small></button></li>
-            <li><button type="button" data-for="border-subdued" aria-pressed="false"><i style="background:var(--border-subdued)"></i><b>border-subdued</b><small></small></button></li>
-          </ul>
-        </div>
-        <p class="note">Select a role to see where it’s used. Starbucks values come from the project. The others are close matches I made for this demo.</p>
-    </div>
-  </main>
+  </div>
 </div>
+<section class="worked wrap" aria-label="Where I’ve worked">
+  <ul class="companies">
+      <li><a href="#glossgenius"><span class="logo"><img src="assets/logos/glossgenius.webp" width="240" height="240" alt=""></span><b>GlossGenius</b><span class="quiet">Senior design system designer, 2024–2025</span></a></li>
+      <li><a href="#starbucks"><span class="logo"><img src="assets/logos/starbucks.webp" width="242" height="240" alt=""></span><b>Starbucks</b><span class="quiet">Design system designer, 2023–2024</span></a></li>
+      <li><a href="#doordash-merchant"><span class="logo"><img src="assets/logos/doordash.webp" width="620" height="76" alt=""></span><b>DoorDash</b><span class="quiet">Design system designer, 2018–2023</span></a></li>
+    </ul>
+</section>
 <div id="work">
 <article class="case theme-glossgenius" id="glossgenius">
   <div class="wrap">
@@ -101,6 +75,42 @@
     <div class="shots ">
       <figure class=""><a href="assets/work/starbucks-light-dark.webp"><img src="assets/work/starbucks-light-dark.webp" width="2200" height="777" loading="lazy" alt="Three Starbucks app screens shown in light mode, then the same three in dark mode"></a><figcaption>The same screens in light and dark. Only the seven values change.</figcaption></figure>
     </div>
+    <section class="try theme-lew" id="hero" aria-labelledby="try-title">
+      <div class="try-copy"><h3 class="serif" id="try-title">Try the seven colors</h3><p>Pick a brand and a mode. The layout stays the same and only seven values change.</p></div>
+      <div class="demo">
+        <fieldset><legend>Brand</legend>
+          <label class="pick"><input type="radio" name="brand" value="lew"><span>Matthew Lew</span></label>
+          <label class="pick"><input type="radio" name="brand" value="glossgenius"><span>GlossGenius</span></label>
+          <label class="pick"><input type="radio" name="brand" value="starbucks" checked><span>Starbucks</span></label>
+          <label class="pick"><input type="radio" name="brand" value="doordash"><span>DoorDash</span></label>
+          <label class="pick"><input type="radio" name="brand" value="merchant"><span>Merchant</span></label>
+        </fieldset>
+        <fieldset><legend>Mode</legend>
+          <label class="pick"><input type="radio" name="mode" value="light" checked><span>Light</span></label>
+          <label class="pick"><input type="radio" name="mode" value="dark"><span>Dark</span></label>
+        </fieldset>
+        <div class="board">
+          <div class="card" id="card">
+            <svg data-role="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2.2 2.2L15.5 13"/></svg>
+            <span class="serif" data-role="text">Thursday at 2 pm</span>
+            <span class="quiet" data-role="text-subdued">Portfolio review, 45 minutes</span>
+            <hr data-role="border-subdued">
+            <span><span class="link" data-role="text-accent">Add a note</span></span>
+            <span class="faux" data-role="border">Reschedule</span>
+          </div>
+          <ul class="roles">
+            <li><button type="button" data-for="background" aria-pressed="false"><i style="background:var(--background)"></i><b>background</b><small></small></button></li>
+            <li><button type="button" data-for="text" aria-pressed="false"><i style="background:var(--text)"></i><b>text</b><small></small></button></li>
+            <li><button type="button" data-for="text-accent" aria-pressed="false"><i style="background:var(--text-accent)"></i><b>text-accent</b><small></small></button></li>
+            <li><button type="button" data-for="text-subdued" aria-pressed="false"><i style="background:var(--text-subdued)"></i><b>text-subdued</b><small></small></button></li>
+            <li><button type="button" data-for="icon" aria-pressed="false"><i style="background:var(--icon)"></i><b>icon</b><small></small></button></li>
+            <li><button type="button" data-for="border" aria-pressed="false"><i style="background:var(--border)"></i><b>border</b><small></small></button></li>
+            <li><button type="button" data-for="border-subdued" aria-pressed="false"><i style="background:var(--border-subdued)"></i><b>border-subdued</b><small></small></button></li>
+          </ul>
+        </div>
+        <p class="note">Select a role to see where it’s used. Starbucks values come from the project. The others are close matches I made for this demo.</p>
+    </div>
+    </section>
     <ul class="used" aria-label="The seven color roles painting this section"><li><i style="background:var(--background)"></i>background</li><li><i style="background:var(--text)"></i>text</li><li><i style="background:var(--text-accent)"></i>text-accent</li><li><i style="background:var(--text-subdued)"></i>text-subdued</li><li><i style="background:var(--icon)"></i>icon</li><li><i style="background:var(--border)"></i>border</li><li><i style="background:var(--border-subdued)"></i>border-subdued</li></ul>
   </div>
 </article>
@@ -175,7 +185,7 @@
     <p class="lead">I’m open to full-time and long-term contract roles starting early 2027, hybrid in New York or remote.</p>
     <h2 style="margin-top:24px"><a href="mailto:matttjlew@gmail.com">matttjlew@gmail.com</a></h2>
     <div class="row">
-      <a class="btn" href="https://linkedin.com/in/mattjlew">LinkedIn</a>
+      <a class="btn" href="https://www.linkedin.com/in/mattjlew/">LinkedIn</a>
       <a class="btn" href="https://github.com/matthewlew">GitHub</a>
     </div>
     <div class="foot"><span>© 2026 Matthew Lew</span><span>Colors by <a href="https://github.com/matthewlew/one-token">One Token</a></span></div>

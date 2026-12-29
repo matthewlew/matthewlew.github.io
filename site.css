@@ -8,6 +8,7 @@
 
 /* ---- themes: seven roles each ---- */
 :root,.theme-lew{--background:#ffffff;--text:#120330;--text-accent:#4b2bd6;--text-subdued:#584f6b;--icon:#4b2bd6;--border:#120330;--border-subdued:#d9d5e2}
+.theme-lew-pink{--background:#fb6ebd;--text:#120330;--text-accent:#120330;--text-subdued:#2b1250;--icon:#120330;--border:#120330;--border-subdued:#c94f94}
 .theme-lew-ink{--background:#120330;--text:#ffffff;--text-accent:#c9bbff;--text-subdued:#c4bcd6;--icon:#c9bbff;--border:#ffffff;--border-subdued:#493c69}
 .theme-glossgenius{--background:#dcebe9;--text:#1c2625;--text-accent:#1c2625;--text-subdued:#465553;--icon:#1c2625;--border:#1c2625;--border-subdued:#b3c8c5}
 .theme-starbucks{--background:#00623e;--text:#ffffff;--text-accent:#96ddb5;--text-subdued:#d3ecdf;--icon:#96ddb5;--border:#ffffff;--border-subdued:#3b8a69}
@@ -47,10 +48,25 @@ a:hover{text-decoration-thickness:2px}
 .btn:hover{text-decoration:underline}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 
-/* ---- hero: the color demo ---- */
-.hero{transition:background-color .35s,color .35s}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(36px,5vw,88px);align-items:end;padding-block:clamp(28px,5vh,64px) clamp(48px,8vh,88px)}
-.hero-copy{display:grid;gap:28px;justify-items:start}
+/* ---- intro ---- */
+.hello{overflow:hidden}
+.hello-copy{padding-block:clamp(24px,4vh,64px) clamp(40px,6vh,88px)}
+.hello h1{font-size:clamp(4rem,min(17vw,21vh),16rem);line-height:.84}
+.hello h1 span{display:block;white-space:nowrap}
+.hello .lead{margin-block:32px 28px;max-width:44ch}
+.companies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
+.companies a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;padding-block:28px;text-decoration:none}
+.companies a:hover b{text-decoration:underline}
+.companies b{align-self:end}.companies .quiet{align-self:start;font-size:.9375rem;line-height:1.35}
+.logo{grid-row:1/3;display:flex;align-items:center;height:60px}
+.logo img{width:auto;height:60px;max-width:100%;object-fit:contain;object-position:left}
+.logo img[src*=glossgenius]{border-radius:14px}
+.logo img[src*=doordash]{height:auto;width:148px}
+
+/* ---- color demo, in the Starbucks case ---- */
+.try{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,56px);padding:clamp(20px,3.4vw,48px);border-radius:14px;transition:background-color .35s,color .35s}
+.try-copy{display:grid;gap:12px;align-content:start}
+.try-copy .serif{font-size:clamp(2.25rem,3.4vw,3.25rem);line-height:1;font-weight:400}
 .demo{display:grid;gap:18px}
 .demo fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .demo legend{padding:0 0 10px;font-weight:600}
@@ -126,8 +142,9 @@ a:hover{text-decoration-thickness:2px}
 .foot a{display:inline-flex;min-height:32px;align-items:center}
 
 @media(max-width:960px){
-  .hero-grid,.case-head{grid-template-columns:minmax(0,1fr)}
+  .try,.case-head{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:900px){.companies{grid-template-columns:minmax(0,1fr)}.companies a{padding-block:16px;grid-template-columns:148px minmax(0,1fr);border-bottom:1px solid var(--border-subdued)}}
 @media(max-width:640px){
   .top{column-gap:20px}.top .name{width:100%}
   .shots.two,.ruled>*,.cols{grid-template-columns:minmax(0,1fr)}
@@ -135,6 +152,8 @@ a:hover{text-decoration-thickness:2px}
   .shots.three figure{flex:0 0 78%;scroll-snap-align:start}
   .wide-pan{overflow-x:auto}.wide-pan img{width:760px;max-width:none}
   .viewer-scroll img{width:860px;max-width:none}
+  .companies a{grid-template-columns:112px minmax(0,1fr);padding-block:16px;border-bottom:1px solid var(--border-subdued)}
+  .logo img{height:48px}.logo img[src*=doordash]{width:108px}
   .card{padding:18px 16px}.roles button{padding-inline:12px}
   .card .serif{font-size:1.75rem}
 }
